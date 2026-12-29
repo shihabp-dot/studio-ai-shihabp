@@ -1,0 +1,384 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Barlow Condensed", system-ui, sans-serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-crimson-950: #2b0709;
+  --color-crimson-900: #5c0c11;
+  --color-crimson-800: #871219;
+  --color-crimson-700: #b21720;
+  --color-crimson-600: #d61f29;
+  --color-crimson-500: #ef3b45;
+  --color-obsidian-950: #0c0909;
+  --color-obsidian-900: #141010;
+  --color-obsidian-800: #1e1818;
+  --color-obsidian-700: #2b2222;
+  --color-chalk: #faf8f7;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #0c0909;
+    color: #faf8f7;
+    overflow-x: hidden;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* ===========================
+   ADVANCED CSS ANIMATION MODEL
+   =========================== */
+
+/* Ken Burns slow cinematic zoom & pan for shop background photos */
+@keyframes kenBurnsA {
+  0% {
+    transform: scale(1.02) translate3d(0%, 0%, 0);
+  }
+  100% {
+    transform: scale(1.13) translate3d(-1.8%, -1.2%, 0);
+  }
+}
+
+@keyframes kenBurnsB {
+  0% {
+    transform: scale(1.12) translate3d(-1.5%, 1%, 0);
+  }
+  100% {
+    transform: scale(1.02) translate3d(1.2%, -0.8%, 0);
+  }
+}
+
+@keyframes kenBurnsC {
+  0% {
+    transform: scale(1.04) translate3d(1.5%, 0%, 0);
+  }
+  100% {
+    transform: scale(1.14) translate3d(-1%, 1.4%, 0);
+  }
+}
+
+.bg-ken-burns-a {
+  animation: kenBurnsA 14s ease-in-out infinite alternate;
+}
+
+.bg-ken-burns-b {
+  animation: kenBurnsB 14s ease-in-out infinite alternate;
+}
+
+.bg-ken-burns-c {
+  animation: kenBurnsC 14s ease-in-out infinite alternate;
+}
+
+/* Hero title dramatic kinetic entrance + red metallic shimmer */
+@keyframes titleRise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 32px, 0) scale(0.97);
+    filter: blur(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes titleShimmer {
+  0% {
+    background-position: -220% center;
+  }
+  100% {
+    background-position: 220% center;
+  }
+}
+
+.animate-title-rise {
+  animation: titleRise 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-title-rise-delay-1 {
+  animation: titleRise 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.14s both;
+}
+
+.animate-title-rise-delay-2 {
+  animation: titleRise 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.28s both;
+}
+
+.title-crimson-shimmer {
+  background: linear-gradient(
+    110deg,
+    #ffffff 0%,
+    #ffffff 36%,
+    #fca5a5 46%,
+    #ef3b45 50%,
+    #ffffff 56%,
+    #ffffff 100%
+  );
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: titleShimmer 5.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Slow ambient gear rotation for the brand emblem */
+@keyframes gearRotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-gear-slow {
+  animation: gearRotate 24s linear infinite;
+}
+
+/* Ambient crimson aura drift behind highlighted Sales Team section */
+@keyframes auraDrift {
+  0% {
+    transform: translate3d(-6%, -4%, 0) scale(1);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translate3d(6%, 5%, 0) scale(1.1);
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate3d(-6%, -4%, 0) scale(1);
+    opacity: 0.45;
+  }
+}
+
+.animate-aura-drift {
+  animation: auraDrift 12s ease-in-out infinite;
+}
+
+/* Salesperson slide spotlight directional transitions */
+@keyframes slideInRight {
+  0% {
+    opacity: 0;
+    transform: translate3d(48px, 0, 0) scale(0.96);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes slideInLeft {
+  0% {
+    opacity: 0;
+    transform: translate3d(-48px, 0, 0) scale(0.96);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes portraitReveal {
+  0% {
+    opacity: 0;
+    transform: scale(1.06) translate3d(0, 12px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+.animate-slide-right {
+  animation: slideInRight 0.48s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-slide-left {
+  animation: slideInLeft 0.48s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-portrait-reveal {
+  animation: portraitReveal 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.05s both;
+}
+
+/* Card enter animation for catalog filtering */
+@keyframes cardFadeUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-card-enter {
+  animation: cardFadeUp 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Infinite smooth marquee for parts brands */
+@keyframes brandMarquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-brand-marquee {
+  animation: brandMarquee 32s linear infinite;
+}
+
+.animate-brand-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Music player equalizer bars */
+@keyframes eqPulse1 {
+  0%, 100% { transform: scaleY(0.32); }
+  50% { transform: scaleY(1); }
+}
+
+@keyframes eqPulse2 {
+  0%, 100% { transform: scaleY(0.9); }
+  45% { transform: scaleY(0.28); }
+  80% { transform: scaleY(0.7); }
+}
+
+@keyframes eqPulse3 {
+  0%, 100% { transform: scaleY(0.45); }
+  35% { transform: scaleY(1); }
+  70% { transform: scaleY(0.3); }
+}
+
+.eq-bar-1 {
+  transform-origin: bottom;
+  animation: eqPulse1 0.72s ease-in-out infinite;
+}
+
+.eq-bar-2 {
+  transform-origin: bottom;
+  animation: eqPulse2 0.88s ease-in-out infinite;
+}
+
+.eq-bar-3 {
+  transform-origin: bottom;
+  animation: eqPulse3 0.64s ease-in-out infinite;
+}
+
+/* Tactile button sheen wipe */
+.btn-crimson-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-crimson-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.22) 50%,
+    transparent 80%
+  );
+  transform: translate3d(-120%, 0, 0);
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.btn-crimson-sheen:hover::after {
+  transform: translate3d(120%, 0, 0);
+}
+
+/* Progress line for active slide */
+@keyframes slideProgress {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.animate-slide-progress {
+  transform-origin: left;
+  animation: slideProgress 6.5s linear both;
+}
+
+/* Subtle metallic scan line for hero highlight divider */
+@keyframes lineGlowSlide {
+  0% {
+    transform: translate3d(-100%, 0, 0);
+  }
+  100% {
+    transform: translate3d(300%, 0, 0);
+  }
+}
+
+.animate-line-glow {
+  animation: lineGlowSlide 4.2s ease-in-out infinite;
+}
+
+/* Hide scrollbars cleanly for mobile touch rails */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Subtle background architectural grid on red section */
+.bg-red-blueprint {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Accessibility: respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .bg-ken-burns-a,
+  .bg-ken-burns-b,
+  .bg-ken-burns-c,
+  .animate-title-rise,
+  .animate-title-rise-delay-1,
+  .animate-title-rise-delay-2,
+  .title-crimson-shimmer,
+  .animate-gear-slow,
+  .animate-aura-drift,
+  .animate-slide-right,
+  .animate-slide-left,
+  .animate-portrait-reveal,
+  .animate-card-enter,
+  .animate-brand-marquee,
+  .eq-bar-1,
+  .eq-bar-2,
+  .eq-bar-3,
+  .animate-slide-progress,
+  .animate-line-glow {
+    animation: none !important;
+  }
+
+  .title-crimson-shimmer {
+    color: #ffffff;
+    background: none;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Public Spare Parts Br.1",
+  "description": "Automotive spare parts shop for Toyota, Nissan, Mitsubishi, and Korean vehicles — engine parts, oils, coolants, brake pads, shock absorbers, batteries, and direct sales team contacts.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
